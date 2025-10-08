@@ -1,5 +1,6 @@
 import { RequestHandler } from "express";
 import * as GalleryService from "../services/gallery";
+import * as PhotoService from "../services/photo";
 
 export const createGallery: RequestHandler = async (req, res) => {
   const { title } = req.body;
@@ -21,6 +22,7 @@ export const getPhotosFromGallery: RequestHandler = async (req, res) => {
   const { id } = req.params;
 
   const gallery = await GalleryService.getGallery(parseInt(id));
+  const photos = await PhotoService.getPhotos(parseInt(id));
 
-  res.json({ gallery });
+  res.json({ gallery, photos });
 };
