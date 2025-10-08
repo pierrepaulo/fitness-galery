@@ -7,3 +7,4 @@ export const mainRouter = Router();
 mainRouter.get("/ping", pingController.ping);
 
 mainRouter.post("/galleries", galleryController.createGallery);
+mainRouter.get("/galleries", galleryController.getGalleries);

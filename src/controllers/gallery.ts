@@ -11,3 +11,8 @@ export const createGallery: RequestHandler = async (req, res) => {
     res.json({ error: "Galeria sem titulo" });
   }
 };
+
+export const getGalleries: RequestHandler = async (req, res) => {
+  const galleries = await GalleryService.getGallery();
+  res.json({ list: galleries });
+};
