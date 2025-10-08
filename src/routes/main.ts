@@ -8,3 +8,4 @@ mainRouter.get("/ping", pingController.ping);
 
 mainRouter.post("/galleries", galleryController.createGallery);
 mainRouter.get("/galleries", galleryController.getGalleries);
+mainRouter.get("/gallery/:id", galleryController.getPhotosFromGallery);

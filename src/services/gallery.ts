@@ -7,7 +7,7 @@ export const createGallery = async (title: string) => {
   return newGallery;
 };
 
-export const getGallery = async () => {
+export const getGalleries = async () => {
   const galleries = await prisma.gallery.findMany({
     orderBy: { id: "desc" },
     include: {
@@ -28,4 +28,12 @@ export const getGallery = async () => {
   }));
 
   return galleriesWithThumb;
+};
+
+export const getGallery = async (galleryId: number) => {
+  const gallery = await prisma.gallery.findFirst({
+    where: { id: galleryId },
+    select: { id: true, title: true },
+  });
+  return gallery;
 };

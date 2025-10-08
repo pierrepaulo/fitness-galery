@@ -13,6 +13,14 @@ export const createGallery: RequestHandler = async (req, res) => {
 };
 
 export const getGalleries: RequestHandler = async (req, res) => {
-  const galleries = await GalleryService.getGallery();
+  const galleries = await GalleryService.getGalleries();
   res.json({ list: galleries });
+};
+
+export const getPhotosFromGallery: RequestHandler = async (req, res) => {
+  const { id } = req.params;
+
+  const gallery = await GalleryService.getGallery(parseInt(id));
+
+  res.json({ gallery });
 };
