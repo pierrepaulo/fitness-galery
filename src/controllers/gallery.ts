@@ -1,6 +1,7 @@
 import { RequestHandler } from "express";
 import * as GalleryService from "../services/gallery";
 import * as PhotoService from "../services/photo";
+import fs from "fs/promises";
 
 export const createGallery: RequestHandler = async (req, res) => {
   const { title } = req.body;
@@ -25,4 +26,27 @@ export const getPhotosFromGallery: RequestHandler = async (req, res) => {
   const photos = await PhotoService.getPhotos(parseInt(id));
 
   res.json({ gallery, photos });
+};
+
+export const upload: RequestHandler = async (req, res) => {
+  if (req.file) {
+    const { gallery } = req.body;
+    if (gallery) {
+      const gal = await GalleryService.getGallery(parseInt(gallery));
+      if (gal) {
+        const filename = await PhotoService.handleRawPhoto(req.file.path);
+        await PhotoService.createPhoto(gal.id, filename);
+
+        res.status(201).json({});
+      } else {
+        await fs.unlink(req.file.path);
+        res.json({ error: "Galeria inexistente" });
+      }
+    } else {
+      await fs.unlink(req.file.path);
+      res.json({ error: "Galeria inexistente" });
+    }
+  } else {
+    res.json({ error: "Nenhum arquivo enviado" });
+  }
 };
